@@ -22,11 +22,33 @@ input[type=text],input[type=number],input[type=password]{background:#2a2a2a;colo
 .barra button[hidden]{display:none}#compartilhar{background:#ff6b00}#baixar{background:#444;flex:.6;font-size:13px}
 #descartar{display:block;margin:8px auto 0;background:none;color:#aaa;font-size:12px;text-decoration:underline;padding:0;flex:none;border-radius:0;width:auto}
 button:focus-visible,input:focus-visible{outline:2px solid #ffb400}
+/* TRAVA */
+#trava{position:fixed;inset:0;background:#121212;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+#trava .box{background:#1e1e1e;border:2px solid #ff6b00;border-radius:16px;padding:22px;width:100%;max-width:360px;text-align:center}
+#trava h2{font-size:19px;margin-bottom:6px}#trava p{font-size:13px;color:#aaa;margin-bottom:14px}
+#trava input{margin-bottom:10px;text-align:center;font-size:18px;letter-spacing:2px}
+#trava button{width:100%;background:#ff6b00;border:0;color:#fff;padding:13px;border-radius:40px;font-weight:bold;font-size:15px}
+#trava-err{color:#ff8a75;font-size:13px;margin-top:8px;min-height:16px}
 </style></head><body>
+<div id="trava"><div class="box"><h2>🔒 Área restrita</h2><p>Digite a senha para continuar</p><input type="password" id="senha-painel" placeholder="Senha" autocomplete="off"><button id="entrar-painel">ENTRAR</button><div id="trava-err"></div></div></div>
 <header><h1>🔥 Painel do Patrão</h1><p id="estado">Carregando...</p></header>
 <nav id="abas"></nav><main id="conteudo"></main>
 <div class="barra"><div><button id="salvarsite">Salvar no site</button><button id="baixar">Baixar arquivo</button><button id="compartilhar" hidden>Enviar</button></div><button id="descartar">Descartar alterações</button></div>
 <script>
+// ===== TROQUE SUA SENHA AQUI =====
+const SENHA_PAINEL = 'liguinca26';
+// ================================
+(function(){
+  if(sessionStorage.getItem('painel-ok')==='1'){document.getElementById('trava').style.display='none';return;}
+  const btn=document.getElementById('entrar-painel'), inp=document.getElementById('senha-painel');
+  function tentar(){
+    if(inp.value===SENHA_PAINEL){sessionStorage.setItem('painel-ok','1');document.getElementById('trava').style.display='none';}
+    else{document.getElementById('trava-err').textContent='Senha errada.';inp.value='';inp.focus();}
+  }
+  btn.onclick=tentar;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')tentar();});
+  inp.focus();
+})();
 const PADRAO = {
  "whatsapp": "5517999999999",
  "abre": 17,
