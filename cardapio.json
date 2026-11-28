@@ -45,14 +45,6 @@
      "foto": "https://cozinhadiaria.com/wp-content/uploads/2026/03/receita-de-feijoada-simples-carnes-nobres-1024x765.png.webp",
      "selo": "novo",
      "esgotado": false
-    },
-    {
-     "nome": "Novo item",
-     "desc": "",
-     "preco": 0,
-     "foto": "",
-     "selo": "",
-     "esgotado": false
     }
    ]
   },
@@ -285,7 +277,7 @@
      "nome": "Red Labe",
      "desc": "",
      "preco": 110,
-     "foto": "https://lens.usercontent.google.com/image?vsrid=CKaL0aus6ajXVhACGAEiJGZhNWYzODFlLWI4ZDMtNDdiOS04MjkyLTM0NTE3MzUyMWEyMjKBASICY2YoCEJzCi5sZmUtZHVtbXk6ZmQ3OGVlY2YtZjc2ZC00OWY0LWFlYjMtOTU0NWFiZmVkMWJmEkEKPy9ibnMvY2YvYm9yZy9jZi9ibnMvbGVucy1mcm9udGVuZC1hcGkvcHJvZC5sZW5zLWZyb250ZW5kLWFwaS8yM1oECgJjZjik5_Ks8aqYAw&gsessionid=jUHtsVjuiMinEoMvb1Qwj_gQ6z5L0na2FymFh8Ht2IZCX3UoFbF6Pg",
+     "foto": "fotos/1795877616415-41qpi2pbucl.-ac-.jpg",
      "selo": "novo",
      "esgotado": false
     }
