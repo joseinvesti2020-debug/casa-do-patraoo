@@ -17,7 +17,7 @@
     {
      "nome": "Promo 5 Salgados + Refri Grátis",
      "desc": "Leva 5 salgados e ganha 1 refri lata",
-     "preco": 200,
+     "preco": 20,
      "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
      "selo": "🔥 Promo",
      "esgotado": false
@@ -41,7 +41,7 @@
     {
      "nome": "Fejuada",
      "desc": "",
-     "preco": 35,
+     "preco": 350,
      "foto": "https://cozinhadiaria.com/wp-content/uploads/2026/03/receita-de-feijoada-simples-carnes-nobres-1024x765.png.webp",
      "selo": "novo",
      "esgotado": false
