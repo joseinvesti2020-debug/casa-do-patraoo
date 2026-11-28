@@ -1,23 +1,11 @@
 {
- "whatsapp": "5517999999999",
+ "whatsapp": "17981519121",
  "abre": 17,
  "fecha": 23,
  "bairros": [
   [
    "Centro",
-   3
-  ],
-  [
-   "Bairro 2",
    5
-  ],
-  [
-   "Bairro 3",
-   7
-  ],
-  [
-   "Zona rural",
-   10
   ]
  ],
  "categorias": [
@@ -126,7 +114,7 @@
      "preco": 27.9,
      "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
      "selo": "🔥 Mais pedido",
-     "esgotado": false
+     "esgotado": true
     },
     {
      "nome": "Jantinha Dupla",
@@ -225,7 +213,7 @@
     {
      "nome": "Kibe",
      "desc": "Carne temperada",
-     "preco": 6,
+     "preco": 65,
      "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
      "selo": "",
      "esgotado": false
@@ -240,7 +228,7 @@
     {
      "nome": "Refri Lata",
      "desc": "Coca / Guaraná",
-     "preco": 6,
+     "preco": 60,
      "foto": "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=200",
      "selo": "",
      "esgotado": false
