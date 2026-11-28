@@ -1,0 +1,330 @@
+{
+ "whatsapp": "5517999999999",
+ "abre": 17,
+ "fecha": 23,
+ "bairros": [
+  [
+   "Centro",
+   3
+  ],
+  [
+   "Bairro 2",
+   5
+  ],
+  [
+   "Bairro 3",
+   7
+  ],
+  [
+   "Zona rural",
+   10
+  ]
+ ],
+ "categorias": [
+  {
+   "id": "promos",
+   "icone": "🔥",
+   "nome": "Promoções",
+   "itens": [
+    {
+     "nome": "Promo 5 Salgados + Refri Grátis",
+     "desc": "Leva 5 salgados e ganha 1 refri lata",
+     "preco": 30,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "🔥 Promo",
+     "esgotado": false
+    },
+    {
+     "nome": "Promo 2 Jantinhas + Bebida Grátis",
+     "desc": "Compra 2 jantinhas e leva bebida grátis",
+     "preco": 55.8,
+     "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
+     "selo": "🔥 Promo",
+     "esgotado": false
+    },
+    {
+     "nome": "Combo Patrão",
+     "desc": "Jantinha + refri + doce",
+     "preco": 34.9,
+     "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
+     "selo": "🔥 Promo",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "espetos",
+   "icone": "🍢",
+   "nome": "Espetos",
+   "itens": [
+    {
+     "nome": "Espeto Carne",
+     "desc": "Na brasa",
+     "preco": 12,
+     "foto": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=200",
+     "selo": "🔥 Mais pedido",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Frango",
+     "desc": "Temperado",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Linguiça",
+     "desc": "Crocante",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Kafta",
+     "desc": "Especial",
+     "preco": 11,
+     "foto": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Coração",
+     "desc": "Temperado na brasa",
+     "preco": 11,
+     "foto": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Queijo Coalho",
+     "desc": "Douradinho",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Espeto Medalhão",
+     "desc": "Frango com bacon",
+     "preco": 12,
+     "foto": "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=200",
+     "selo": "Novo",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "jantinha",
+   "icone": "🍛",
+   "nome": "Jantinha",
+   "itens": [
+    {
+     "nome": "Jantinha Padrão",
+     "desc": "Espeto + Arroz + Feijão + Farofa",
+     "preco": 27.9,
+     "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
+     "selo": "🔥 Mais pedido",
+     "esgotado": false
+    },
+    {
+     "nome": "Jantinha Dupla",
+     "desc": "2 espetos + tudo",
+     "preco": 37.9,
+     "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Jantinha Kids",
+     "desc": "1 espeto + arroz + feijão",
+     "preco": 19.9,
+     "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
+     "selo": "",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "porcoes",
+   "icone": "🍟",
+   "nome": "Porções",
+   "itens": [
+    {
+     "nome": "Mandioca Frita",
+     "desc": "Porção para dividir",
+     "preco": 18,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "Novo",
+     "esgotado": false
+    },
+    {
+     "nome": "Batata Frita",
+     "desc": "Porção crocante",
+     "preco": 18,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Pão de Alho",
+     "desc": "2 unidades",
+     "preco": 8,
+     "foto": "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=200",
+     "selo": "",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "salgados",
+   "icone": "🥟",
+   "nome": "Salgados",
+   "itens": [
+    {
+     "nome": "Coxinha",
+     "desc": "Frango cremoso",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Pastel",
+     "desc": "Queijo / Carne",
+     "preco": 7,
+     "foto": "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Enroladinho",
+     "desc": "Salsicha",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Bolinha Queijo",
+     "desc": "Crocante",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Empada",
+     "desc": "Frango",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Kibe",
+     "desc": "Carne temperada",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
+     "selo": "",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "bebidas",
+   "icone": "🥤",
+   "nome": "Bebidas",
+   "itens": [
+    {
+     "nome": "Refri Lata",
+     "desc": "Coca / Guaraná",
+     "preco": 6,
+     "foto": "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Refri 1 Litro",
+     "desc": "Pra família",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Refri 2 Litros",
+     "desc": "Pra mesa cheia",
+     "preco": 14,
+     "foto": "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Suco",
+     "desc": "Natural",
+     "preco": 5,
+     "foto": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Água",
+     "desc": "Gelada",
+     "preco": 3,
+     "foto": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200",
+     "selo": "",
+     "esgotado": false
+    }
+   ]
+  },
+  {
+   "id": "doces",
+   "icone": "🍫",
+   "nome": "Doces",
+   "itens": [
+    {
+     "nome": "Bolo Pote Brigadeiro",
+     "desc": "O mais pedido",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200",
+     "selo": "🔥 Mais pedido",
+     "esgotado": false
+    },
+    {
+     "nome": "Bolo Pote Ninho Nutella",
+     "desc": "Cremoso",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Bolo Pote Paçoca",
+     "desc": "Crocante",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Brigadeiro",
+     "desc": "Unidade",
+     "preco": 3,
+     "foto": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200",
+     "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "4 Brigadeiros",
+     "desc": "Caixinha",
+     "preco": 10,
+     "foto": "https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=200",
+     "selo": "",
+     "esgotado": false
+    }
+   ]
+  }
+ ]
+}

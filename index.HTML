@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cardápio da Casa do Patrão - Espetos, jantinhas, salgados, bebidas e doces em Nova Granada SP. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#121212">
+<title>Casa do Patrão | Cardápio</title>
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--linha:#333;--texto:#fff;--suave:#aaa;--laranja:#ff6b00;--ouro:#ffb400;--zap:#25D366;--vermelho:#ff2200;--verde:#00c853}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--texto);padding-bottom:150px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+
+.topo{text-align:center;padding:22px 15px 18px;background:radial-gradient(ellipse at 50% 130%,#ff4d00 0,#8a1c00 38%,transparent 72%),#121212;border-bottom:6px solid;border-image:repeating-linear-gradient(90deg,#ff6b00 0 14px,#121212 14px 20px) 1}
+.topo img{width:130px;height:130px;object-fit:cover;border-radius:20px;border:3px solid var(--laranja)}
+.topo h1{font-family:Impact,'Arial Black','Arial Narrow',sans-serif;font-weight:400;font-size:clamp(28px,8vw,44px);letter-spacing:1px;line-height:1;margin-top:12px;text-shadow:0 0 18px rgba(255,107,0,.7);animation:brasa 3s ease-in-out infinite}
+.topo h1 b{font-weight:400;color:var(--laranja)}
+@keyframes brasa{50%{text-shadow:0 0 30px rgba(255,150,0,1)}}
+.topo p{color:#ffd9b8;font-size:13px;margin-top:6px}
+.status{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:bold}
+.status.on{background:rgba(37,211,102,.18);color:#4cff8f}
+.status.off{background:rgba(255,34,0,.18);color:#ff8a75}
+@media (prefers-reduced-motion:reduce){.topo h1{animation:none}}
+
+
+.menu{max-width:800px;margin:0 auto;padding:0 10px}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:0;background:var(--bg);z-index:10;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{white-space:nowrap;background:#222;border:1px solid #444;padding:9px 14px;border-radius:50px;font-weight:bold;font-size:13px}
+.abas button[aria-selected="true"]{background:var(--laranja);border-color:var(--laranja)}
+.abas small{background:var(--zap);color:#000;border-radius:10px;padding:1px 6px;margin-left:5px;font-size:11px}
+
+.item{display:flex;gap:12px;align-items:center;padding:12px;border-top:1px solid var(--linha);background:var(--card)}
+.item:first-child{border-radius:12px 12px 0 0;border-top:0}
+.item:last-child{border-radius:0 0 12px 12px}
+.item img{width:62px;height:62px;object-fit:cover;border-radius:10px;background:#333;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info b{font-size:14px;display:block}
+.info p{font-size:11.5px;color:var(--suave);margin:2px 0}
+.preco{color:var(--ouro);font-weight:bold;font-size:14px}
+.add{background:var(--laranja);border:0;padding:8px 13px;border-radius:20px;font-weight:bold;font-size:13px}
+.qtd{display:flex;align-items:center;gap:8px;background:#2a2a2a;border-radius:20px;padding:3px}
+.qtd button{width:30px;height:30px;border:0;border-radius:50%;background:var(--zap);font-weight:bold;font-size:18px;line-height:1}
+.qtd button.menos{background:#444}
+.qtd span{min-width:18px;text-align:center;font-weight:bold}
+
+footer{text-align:center;padding:24px 15px;color:#888;font-size:13px;line-height:1.7}
+
+/* Carrinho */
+.carrinho{position:fixed;bottom:0;left:0;right:0;background:#1c1c1c;border-top:2px solid var(--zap);z-index:99;padding:10px 15px calc(10px + env(safe-area-inset-bottom,0px))}
+.carrinho .corpo{max-width:800px;margin:0 auto}
+.resumo{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:4px 0 8px;font-size:14px;color:#ccc}
+.resumo b{color:#fff;font-size:16px}
+#detalhes{display:none;max-height:45vh;overflow:auto;margin-bottom:10px}
+#detalhes.aberto{display:block}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#ddd;padding:6px 0;border-bottom:1px solid #2c2c2c}
+.linha .qtd{flex-shrink:0}
+.campos{display:grid;gap:8px;margin-top:10px}
+.campos input,.campos select,.campos textarea{width:100%;background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:10px;padding:10px;font-size:14px}
+.campos textarea{resize:none;height:56px}
+.limpar{background:none;border:0;color:var(--suave);font-size:12px;text-decoration:underline;margin-top:8px}
+.enviar{width:100%;background:var(--zap);border:0;color:#fff;padding:14px;border-radius:50px;font-weight:bold;font-size:15px}
+.enviar:disabled{background:#2f5f43;opacity:.6;cursor:not-allowed}
+.aviso{color:#ff8a65;font-size:12px;margin-top:6px;min-height:14px;text-align:center}
+.item{border-left:3px solid var(--laranja)}
+.selo{display:inline-block;font-style:normal;font-size:11px;font-weight:bold;background:var(--vermelho);padding:2px 8px;border-radius:10px;margin-bottom:4px}
+.monte-btn{display:block;width:100%;text-align:left;border:0;background:linear-gradient(135deg,#ff6b00,#c93a00);border-radius:14px;padding:14px 16px;margin:8px 0 2px}
+.monte-btn b{font-size:15px;display:block}.monte-btn span{font-size:12px;opacity:.92}
+.sub{display:grid;gap:8px}.sub[hidden]{display:none}
+dialog{background:#1c1c1c;color:#fff;border:2px solid var(--laranja);border-radius:16px;padding:16px;width:min(92vw,420px);max-height:85vh;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h2{font-size:20px}.mdesc{color:var(--suave);font-size:13px;margin-top:4px}
+fieldset{border:1px solid #444;border-radius:10px;padding:6px 12px 8px;margin:12px 0 0}
+legend{padding:0 6px;font-weight:bold;color:var(--ouro);font-size:14px}
+fieldset label{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14px}
+fieldset label em{margin-left:auto;font-style:normal;color:var(--suave);font-size:13px}
+dialog .enviar{margin-top:14px}
+.item.esgotado{opacity:.5}.item.esgotado img{filter:grayscale(1)}
+.esg-tag{font-size:12px;font-weight:bold;color:#ff8a75;border:1px solid #ff8a75;border-radius:20px;padding:6px 10px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <img src="logo-quadrada.jpg" alt="Logo da Casa do Patrão" width="130" height="130">
+  <h1>CASA DO <b>PATRÃO</b></h1>
+  <p>Espeto na brasa, direto pra sua mesa</p>
+  <span class="status" id="status"></span>
+</header>
+
+<main class="menu">
+  <button class="monte-btn" id="monte-abrir"><b>🍛 MONTE SUA JANTINHA</b><span>Escolha o espeto, os extras e a bebida. O preço fecha na hora.</span></button>
+  <nav class="abas" id="abas" role="tablist" aria-label="Categorias do cardápio"></nav>
+  <div id="lista-itens" role="tabpanel"></div>
+</main>
+
+<dialog id="monte" aria-label="Monte sua jantinha">
+  <div id="monte-corpo"></div>
+  <button class="enviar" id="monte-add"></button>
+  <button class="limpar" id="monte-fechar">Cancelar</button>
+</dialog>
+
+<footer>
+  <b>CASA DO PATRÃO - Nova Granada SP</b><br>
+  📍 Entrega | 🕐 17h às 23h | 💳 Pix / Cartão / Dinheiro
+</footer>
+
+<div class="carrinho">
+  <div class="corpo">
+    <button class="resumo" id="resumo" aria-expanded="false" aria-controls="detalhes">
+      <span id="resumo-texto">🛒 Carrinho vazio</span><b id="resumo-total"></b>
+    </button>
+    <div id="detalhes">
+      <div id="linhas"></div>
+      <div class="campos">
+        <input id="nome" placeholder="Seu nome" autocomplete="name">
+        <select id="tipo" aria-label="Entrega ou retirada"><option>Entrega</option><option>Retirada</option></select>
+        <div class="sub" id="entrega">
+          <select id="bairro" aria-label="Bairro"></select>
+          <input id="endereco" placeholder="Rua e número" autocomplete="street-address">
+        </div>
+        <select id="pagamento" aria-label="Forma de pagamento">
+          <option>Pix</option><option>Cartão</option><option>Dinheiro</option>
+        </select>
+        <textarea id="obs" placeholder="Observações (ex: sem cebola, troco para R$ 50)"></textarea>
+      </div>
+      <button class="limpar" id="limpar">Esvaziar carrinho</button>
+    </div>
+    <button class="enviar" id="enviar">FINALIZAR PEDIDO NO WHATSAPP</button>
+    <div class="aviso" id="aviso" role="alert"></div>
+  </div>
+</div>
+
+<script>
+(async () => {
+/* O cardápio vem do arquivo cardapio.json (editado pelo painel). Se não existir, vale o que está abaixo. */
+let DADOS = null;
+try { const r = await fetch('cardapio.json?v=' + Date.now(), {cache:'no-store'}); if(r.ok) DADOS = await r.json(); } catch(e) {}
+/* ============ CONFIGURAÇÃO PADRÃO ============ */
+let WHATSAPP = '5517999999999'; // DDI + DDD + número
+
+/* Preços em reais. Para criar item novo, copie uma linha: [nome, descrição, preço, foto] */
+const U = id => `https://images.unsplash.com/photo-${id}?w=200`;
+const FOTO = {
+  carne:U('1555939594-58d7cb561ad1'), frango:U('1594041680534-e8c8cdebd659'),
+  lingui:U('1603360946369-dc9bb6258143'), kafta:U('1529193591184-b1d58069ecdd'),
+  prato:U('1546069901-ba9599a7e63c'), salgado:U('1601050690597-df0568f70950'),
+  pastel:U('1626074353765-517a681e40be'), refri:U('1581636625402-29b2a704ef13'),
+  suco:U('1600271886742-f049cd451bba'), bolo:U('1563805042-7684c019e1cb'),
+  brig:U('1558961363-fa8fdf82db35'), caixa:U('1481391319762-47dff72954d9')
+};
+
+let CATEGORIAS = [
+  {id:'promos', icone:'🔥', nome:'Promoções', itens:[
+    ['Promo 5 Salgados + Refri Grátis','Leva 5 salgados e ganha 1 refri lata',30,FOTO.salgado],
+    ['Promo 2 Jantinhas + Bebida Grátis','Compra 2 jantinhas e leva bebida grátis',55.80,FOTO.prato],
+    ['Combo Patrão','Jantinha + refri + doce',34.90,FOTO.prato]
+  ]},
+  {id:'espetos', icone:'🍢', nome:'Espetos', itens:[
+    ['Espeto Carne','Na brasa',12,FOTO.carne],
+    ['Espeto Frango','Temperado',10,FOTO.frango],
+    ['Espeto Linguiça','Crocante',10,FOTO.lingui],
+    ['Espeto Kafta','Especial',11,FOTO.kafta],
+    ['Espeto Coração','Temperado na brasa',11,FOTO.carne],
+    ['Espeto Queijo Coalho','Douradinho',10,FOTO.lingui],
+    ['Espeto Medalhão','Frango com bacon',12,FOTO.frango]
+  ]},
+  {id:'jantinha', icone:'🍛', nome:'Jantinha', itens:[
+    ['Jantinha Padrão','Espeto + Arroz + Feijão + Farofa',27.90,FOTO.prato],
+    ['Jantinha Dupla','2 espetos + tudo',37.90,FOTO.prato],
+    ['Jantinha Kids','1 espeto + arroz + feijão',19.90,FOTO.prato]
+  ]},
+  {id:'porcoes', icone:'🍟', nome:'Porções', itens:[
+    ['Mandioca Frita','Porção para dividir',18,FOTO.salgado],
+    ['Batata Frita','Porção crocante',18,FOTO.salgado],
+    ['Pão de Alho','2 unidades',8,FOTO.pastel]
+  ]},
+  {id:'salgados', icone:'🥟', nome:'Salgados', itens:[
+    ['Coxinha','Frango cremoso',6,FOTO.salgado],
+    ['Pastel','Queijo / Carne',7,FOTO.pastel],
+    ['Enroladinho','Salsicha',6,FOTO.salgado],
+    ['Bolinha Queijo','Crocante',6,FOTO.salgado],
+    ['Empada','Frango',6,FOTO.salgado],
+    ['Kibe','Carne temperada',6,FOTO.salgado]
+  ]},
+  {id:'bebidas', icone:'🥤', nome:'Bebidas', itens:[
+    ['Refri Lata','Coca / Guaraná',6,FOTO.refri],
+    ['Refri 1 Litro','Pra família',10,FOTO.refri],
+    ['Refri 2 Litros','Pra mesa cheia',14,FOTO.refri],
+    ['Suco','Natural',5,FOTO.suco],
+    ['Água','Gelada',3,FOTO.suco]
+  ]},
+  {id:'doces', icone:'🍫', nome:'Doces', itens:[
+    ['Bolo Pote Brigadeiro','O mais pedido',10,FOTO.bolo],
+    ['Bolo Pote Ninho Nutella','Cremoso',10,FOTO.bolo],
+    ['Bolo Pote Paçoca','Crocante',10,FOTO.bolo],
+    ['Brigadeiro','Unidade',3,FOTO.brig],
+    ['4 Brigadeiros','Caixinha',10,FOTO.caixa]
+  ]}
+];
+
+/* ============ LÓGICA ============ */
+const reais = c => 'R$ ' + (c/100).toFixed(2).replace('.',',');
+const $ = id => document.getElementById(id);
+
+// Catálogo plano: id -> {nome, preco (centavos)}
+let HORARIO = {abre:17, fecha:23};
+/* Taxa de entrega por bairro (em reais). TROQUE pelos bairros reais. */
+let BAIRROS = [['Centro',3],['Bairro 2',5],['Bairro 3',7],['Zona rural',10]];
+/* Selos nos itens: nome do item -> texto */
+const SELOS = {'Promo 5 Salgados + Refri Grátis':'🔥 Promo','Promo 2 Jantinhas + Bebida Grátis':'🔥 Promo','Combo Patrão':'🔥 Promo','Espeto Carne':'🔥 Mais pedido','Jantinha Padrão':'🔥 Mais pedido','Bolo Pote Brigadeiro':'🔥 Mais pedido','Espeto Medalhão':'Novo','Mandioca Frita':'Novo'};
+/* Monte sua jantinha (preços em centavos). O espeto vem da aba Espetos. */
+const MONTE = {base:1790,
+  extras:[['Vinagrete',200],['Mandioca frita',400],['Ovo frito',300]],
+  bebidas:[['Sem bebida',0],['Água',300],['Refri Lata',600],['Suco',500]]};
+
+function montarItem(k){
+  const [,e,x,b] = k.split(':');
+  const esp = CATEGORIAS.find(c => c.id === 'espetos').itens[+e], beb = MONTE.bebidas[+b];
+  if(!esp || !beb) return null;
+  const ex = x==='-' ? [] : x.split(',').map(n => MONTE.extras[+n]);
+  if(ex.some(v => !v)) return null;
+  const partes = [esp.nome, ...ex.map(v => v[0])];
+  if(+b) partes.push(beb[0]);
+  return {nome:'Jantinha montada ('+partes.join(' + ')+')', preco:MONTE.base+esp.preco+ex.reduce((s,v)=>s+v[1],0)+beb[1]};
+}
+const CATALOGO = new Proxy({}, {get:(t,k) => (typeof k==='string' && k.startsWith('monte:')) ? montarItem(k) : t[k]});
+if(DADOS){
+  if(DADOS.whatsapp) WHATSAPP = DADOS.whatsapp;
+  if(DADOS.abre != null) HORARIO = {abre:+DADOS.abre, fecha:+DADOS.fecha};
+  if(DADOS.bairros && DADOS.bairros.length) BAIRROS = DADOS.bairros;
+  if(DADOS.categorias && DADOS.categorias.length) CATEGORIAS = DADOS.categorias.map(c => ({id:c.id, icone:c.icone, nome:c.nome,
+    itens:c.itens.map(i => [i.nome, i.desc, +i.preco||0, i.foto, i.selo||'', i.esgotado])}));
+}
+CATEGORIAS.forEach(c => c.itens = c.itens.map((it,i) => {
+  const item = {id:`${c.id}-${i}`, nome:it[0], desc:it[1], preco:Math.round(it[2]*100), foto:it[3], selo:it[4]!==undefined ? it[4] : (SELOS[it[0]]||''), esgotado:!!it[5]};
+  CATALOGO[item.id] = item;
+  return item;
+}));
+
+let carrinho = {};
+let abaAtual = CATEGORIAS[0].id;
+try { carrinho = JSON.parse(localStorage.getItem('cdp-carrinho')) || {}; } catch(e) {}
+Object.keys(carrinho).forEach(id => { if(!CATALOGO[id] || CATALOGO[id].esgotado) delete carrinho[id]; });
+
+function salvar(){ try { localStorage.setItem('cdp-carrinho', JSON.stringify(carrinho)); } catch(e) {} }
+function mudar(id, delta){
+  const q = (carrinho[id]||0) + delta;
+  if(q <= 0) delete carrinho[id]; else carrinho[id] = q;
+  salvar(); desenhar();
+}
+
+function stepper(id){
+  if(CATALOGO[id].esgotado) return '<span class="esg-tag">Esgotado</span>';
+  const q = carrinho[id];
+  if(!q) return `<button class="add" data-add="${id}" aria-label="Adicionar ${CATALOGO[id].nome}">+ ADD</button>`;
+  return `<div class="qtd"><button class="menos" data-menos="${id}" aria-label="Remover um">−</button><span>${q}</span><button data-add="${id}" aria-label="Adicionar mais um">+</button></div>`;
+}
+
+function desenharAbas(){
+  $('abas').innerHTML = CATEGORIAS.map(c => {
+    const n = c.itens.reduce((s,i) => s + (carrinho[i.id]||0), 0);
+    return `<button role="tab" data-aba="${c.id}" aria-selected="${c.id===abaAtual}">${c.icone} ${c.nome.toUpperCase()}${n?`<small>${n}</small>`:''}</button>`;
+  }).join('');
+}
+
+function desenharItens(){
+  const c = CATEGORIAS.find(x => x.id === abaAtual);
+  $('lista-itens').innerHTML = c.itens.map(i =>
+    `<div class="item${i.esgotado?' esgotado':''}"><img src="${i.foto}" alt="${i.nome}" loading="lazy" onerror="this.style.visibility='hidden'">
+     <div class="info">${i.selo?`<em class="selo">${i.selo}</em>`:''}<b>${i.nome}</b><p>${i.desc}</p><span class="preco">${reais(i.preco)}</span></div>${stepper(i.id)}</div>`).join('');
+}
+
+function desenharCarrinho(){
+  const ids = Object.keys(carrinho);
+  const qtd = ids.reduce((s,id) => s + carrinho[id], 0);
+  const total = qtd ? subtotal()+taxa() : 0;
+  $('resumo-texto').textContent = qtd ? `🛒 ${qtd} ${qtd>1?'itens':'item'} - toque para ver` : '🛒 Carrinho vazio';
+  $('resumo-total').textContent = qtd ? reais(total) : '';
+  $('linhas').innerHTML = ids.map(id =>
+    `<div class="linha"><span>${CATALOGO[id].nome}<br><small>${reais(CATALOGO[id].preco)}</small></span>
+     <div class="qtd"><button class="menos" data-menos="${id}" aria-label="Remover um">−</button><span>${carrinho[id]}</span><button data-add="${id}" aria-label="Adicionar mais um">+</button></div></div>`).join('');
+  if(qtd){
+    if(taxa()) $('linhas').insertAdjacentHTML('beforeend', `<div class="linha"><span>Taxa de entrega</span><b>${reais(taxa())}</b></div>`);
+    if(!ids.some(id => id.startsWith('bebidas-'))) $('linhas').insertAdjacentHTML('beforeend', `<div class="linha"><span>Que tal uma bebida gelada?</span><button class="add" data-add="bebidas-0">+ Refri Lata</button></div>`);
+  }
+  $('enviar').disabled = !qtd;
+  if(!qtd) $('detalhes').classList.remove('aberto');
+}
+
+function desenhar(){ desenharAbas(); desenharItens(); desenharCarrinho(); }
+
+function finalizar(){
+  const entrega = $('tipo').value === 'Entrega';
+  const nome = $('nome').value.trim(), end = $('endereco').value.trim();
+  if(!$('detalhes').classList.contains('aberto')){ $('detalhes').classList.add('aberto'); $('resumo').setAttribute('aria-expanded','true'); }
+  if(!nome || (entrega && !end)){ $('aviso').textContent = entrega ? 'Preencha seu nome e o endereço de entrega.' : 'Preencha seu nome.'; (nome?$('endereco'):$('nome')).focus(); return; }
+  $('aviso').textContent = '';
+  const ids = Object.keys(carrinho);
+  const total = subtotal() + taxa();
+  let m = `Oi Casa do Patrão! Meu pedido:\n\n`;
+  ids.forEach(id => m += `• ${carrinho[id]}x ${CATALOGO[id].nome} - ${reais(carrinho[id]*CATALOGO[id].preco)}\n`);
+  m += `\n*Total: ${reais(total)}*\n\nNome: ${nome}\n${entrega ? 'Entrega: '+end+' - '+$('bairro').value+' (taxa '+reais(taxa())+')' : 'RETIRADA no local'}\nPagamento: ${$('pagamento').value}`;
+  if($('obs').value.trim()) m += `\nObs: ${$('obs').value.trim()}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`, '_blank');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.add) mudar(b.dataset.add, 1);
+  else if(b.dataset.menos) mudar(b.dataset.menos, -1);
+  else if(b.dataset.aba){ abaAtual = b.dataset.aba; desenhar(); }
+});
+$('resumo').addEventListener('click', () => {
+  if(!Object.keys(carrinho).length) return;
+  const aberto = $('detalhes').classList.toggle('aberto');
+  $('resumo').setAttribute('aria-expanded', aberto);
+});
+$('limpar').addEventListener('click', () => { carrinho = {}; salvar(); desenhar(); });
+$('enviar').addEventListener('click', finalizar);
+
+/* Entrega / retirada */
+const subtotal = () => Object.keys(carrinho).reduce((s,id) => s + carrinho[id]*CATALOGO[id].preco, 0);
+const taxa = () => $('tipo').value === 'Entrega' ? Math.round(BAIRROS[$('bairro').selectedIndex][1]*100) : 0;
+$('bairro').innerHTML = BAIRROS.map(b => `<option value="${b[0]}">${b[0]} (taxa ${reais(Math.round(b[1]*100))})</option>`).join('');
+$('tipo').addEventListener('change', () => { $('entrega').hidden = $('tipo').value !== 'Entrega'; desenharCarrinho(); });
+$('bairro').addEventListener('change', desenharCarrinho);
+
+/* Monte sua jantinha */
+const val = n => { const e = $('monte-corpo').querySelector(`input[name=${n}]:checked`); return e ? e.value : '0'; };
+const chaveMonte = () => `monte:${val('e')}:${[...$('monte-corpo').querySelectorAll('input[name=x]:checked')].map(e => e.value).join(',')||'-'}:${val('b')}`;
+const montePreco = () => { $('monte-add').textContent = 'Adicionar ao carrinho - ' + reais(CATALOGO[chaveMonte()].preco); };
+$('monte-abrir').addEventListener('click', () => {
+  $('monte-corpo').innerHTML = `<h2>Monte sua jantinha</h2><p class="mdesc">Já vem com arroz, feijão e farofa por ${reais(MONTE.base)}.</p>
+  <fieldset><legend>1. Escolha o espeto</legend>${CATEGORIAS.find(c => c.id === 'espetos').itens.map((i,n) => `<label><input type="radio" name="e" value="${n}"${i.esgotado?' disabled':''}${n===CATEGORIAS.find(c => c.id === 'espetos').itens.findIndex(x => !x.esgotado)?' checked':''}>${i.nome}${i.esgotado?' (esgotado)':''}<em>+ ${reais(i.preco)}</em></label>`).join('')}</fieldset>
+  <fieldset><legend>2. Extras</legend>${MONTE.extras.map((x,n) => `<label><input type="checkbox" name="x" value="${n}">${x[0]}<em>+ ${reais(x[1])}</em></label>`).join('')}</fieldset>
+  <fieldset><legend>3. Bebida</legend>${MONTE.bebidas.map((x,n) => `<label><input type="radio" name="b" value="${n}"${n?'':' checked'}>${x[0]}<em>${x[1]?'+ '+reais(x[1]):''}</em></label>`).join('')}</fieldset>`;
+  $('monte').showModal(); montePreco();
+});
+$('monte').addEventListener('change', montePreco);
+$('monte-add').addEventListener('click', () => { mudar(chaveMonte(), 1); $('monte').close(); });
+$('monte-fechar').addEventListener('click', () => $('monte').close());
+
+/* Aberto / fechado (horário de Brasília) */
+function status(){
+  const h = +new Intl.DateTimeFormat('pt-BR',{hour:'numeric',hour12:false,timeZone:'America/Sao_Paulo'}).format(new Date());
+  const aberto = h >= HORARIO.abre && h < HORARIO.fecha;
+  $('status').className = 'status ' + (aberto ? 'on' : 'off');
+  $('status').textContent = aberto ? `● Aberto agora até ${HORARIO.fecha}h` : `● Fechado agora - abrimos às ${HORARIO.abre}h`;
+}
+status(); setInterval(status, 60000);
+
+desenhar();
+})();
+</script>
+</body>
+</html>
