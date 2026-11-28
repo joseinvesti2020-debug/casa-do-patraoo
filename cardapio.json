@@ -17,7 +17,7 @@
     {
      "nome": "Promo 5 Salgados + Refri Grátis",
      "desc": "Leva 5 salgados e ganha 1 refri lata",
-     "preco": 30,
+     "preco": 1,
      "foto": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200",
      "selo": "🔥 Promo",
      "esgotado": false
@@ -25,7 +25,7 @@
     {
      "nome": "Promo 2 Jantinhas + Bebida Grátis",
      "desc": "Compra 2 jantinhas e leva bebida grátis",
-     "preco": 55.8,
+     "preco": 1,
      "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
      "selo": "🔥 Promo",
      "esgotado": false
@@ -33,7 +33,7 @@
     {
      "nome": "Combo Patrão",
      "desc": "Jantinha + refri + doce",
-     "preco": 34.9,
+     "preco": 1,
      "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200",
      "selo": "🔥 Promo",
      "esgotado": false
