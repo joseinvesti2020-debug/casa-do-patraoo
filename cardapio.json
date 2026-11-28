@@ -45,6 +45,14 @@
      "foto": "https://cozinhadiaria.com/wp-content/uploads/2026/03/receita-de-feijoada-simples-carnes-nobres-1024x765.png.webp",
      "selo": "novo",
      "esgotado": false
+    },
+    {
+     "nome": "Novo item",
+     "desc": "",
+     "preco": 0,
+     "foto": "",
+     "selo": "",
+     "esgotado": false
     }
    ]
   },
@@ -271,6 +279,14 @@
      "preco": 3,
      "foto": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200",
      "selo": "",
+     "esgotado": false
+    },
+    {
+     "nome": "Red Labe",
+     "desc": "",
+     "preco": 110,
+     "foto": "https://www.bernardaoemcasa.com.br/whisky-red-label-johnnie-walker-1l",
+     "selo": "novo",
      "esgotado": false
     }
    ]
