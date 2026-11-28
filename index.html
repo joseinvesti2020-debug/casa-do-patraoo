@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="logo-quadrada.jpg">
 <link rel="apple-touch-icon" href="logo-quadrada.jpg">
+<link rel="manifest" href="manifest.json">
 <title>Casa do Patrão | Cardápio</title>
 <style>
 :root{--bg:#121212;--card:#1e1e1e;--linha:#333;--texto:#fff;--suave:#aaa;--laranja:#ff6b00;--ouro:#ffb400;--zap:#25D366;--vermelho:#ff2200;--verde:#00c853}
@@ -54,6 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 footer{text-align:center;padding:24px 15px;color:#888;font-size:13px;line-height:1.7}
 
+/* Carrinho */
 .carrinho{position:fixed;bottom:0;left:0;right:0;background:#1c1c1c;border-top:2px solid var(--zap);z-index:99;padding:10px 15px calc(10px + env(safe-area-inset-bottom,0px))}
 .carrinho .corpo{max-width:800px;margin:0 auto}
 .resumo{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:4px 0 8px;font-size:14px;color:#ccc}
@@ -91,14 +93,14 @@ dialog .enviar{margin-top:14px}
 <header class="topo">
   <img src="logo-quadrada.jpg" alt="Logo da Casa do Patrão" width="130" height="130">
   <h1>CASA DO <b>PATRÃO</b></h1>
-  <p>Alimentação direto pra sua mesa</p>
+  <p>Espeto na brasa, direto pra sua mesa</p>
   <span class="status" id="status"></span>
 </header>
 
 <div class="aviso-prazo"><div>
-  ⏰ <b>ATENÇÃO NO PRAZO! Demanda alta🔥</b><br>
-  🍛 <b>Jantinha:</b> peça com <b>25 minutos</b> de antecedência<br>
-  🍢 <b>Qualquer outro pedido:</b> peça com <b>15 minutos</b> de antecedência
+  ⏰ <b>ATENÇÃO NO PRAZO!</b><br>
+  🍛 <b>Jantinha:</b> peça com <b>45 minutos</b> de antecedência<br>
+  🍢 <b>Qualquer outro pedido:</b> peça com <b>30 minutos</b> de antecedência
 </div></div>
 
 <main class="menu">
@@ -115,7 +117,7 @@ dialog .enviar{margin-top:14px}
 
 <footer>
   <b>CASA DO PATRÃO - Nova Granada SP</b><br>
-  📍 Entrega |  Pix / Cartão / Dinheiro
+  📍 Entrega | 💳 Pix / Cartão / Dinheiro
 </footer>
 
 <div class="carrinho">
@@ -148,7 +150,7 @@ dialog .enviar{margin-top:14px}
 (async () => {
 let DADOS = null;
 try { const r = await fetch('cardapio.json?v=' + Date.now(), {cache:'no-store'}); if(r.ok) DADOS = await r.json(); } catch(e) {}
-let WHATSAPP = '5517981519121';
+let WHATSAPP = '5517999999999';
 const U = id => `https://images.unsplash.com/photo-${id}?w=200`;
 const FOTO = {
   carne:U('1555939594-58d7cb561ad1'), frango:U('1594041680534-e8c8cdebd659'),
