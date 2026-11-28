@@ -283,7 +283,7 @@
     {
      "nome": "Bolo Pote Brigadeiro",
      "desc": "O mais pedido",
-     "preco": 10,
+     "preco": 15,
      "foto": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200",
      "selo": "🔥 Mais pedido",
      "esgotado": false
@@ -291,7 +291,7 @@
     {
      "nome": "Bolo Pote Ninho Nutella",
      "desc": "Cremoso",
-     "preco": 10,
+     "preco": 105,
      "foto": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200",
      "selo": "",
      "esgotado": false
